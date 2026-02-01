@@ -1,0 +1,37 @@
+{
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "token": "mysecrettoken123"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "google/gemini-2.5-pro",
+        "fallbacks": ["google/gemini-2.5-flash", "ollama/llama3.3"]
+      },
+      "models": {
+        "google/gemini-2.5-pro": { "alias": "gemini" },
+        "google/gemini-2.5-flash": { "alias": "flash" },
+        "moonshot/kimi-k2.5": { "alias": "kimi" },
+        "moonshot/kimi-k2-turbo-preview": { "alias": "kimi-turbo" }
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "YOUR_BOT_TOKEN",
+      "dmPolicy": "pairing",
+      "groupPolicy": "allowlist"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      }
+    }
+  }
+}
